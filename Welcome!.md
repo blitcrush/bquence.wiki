@@ -1,5 +1,3 @@
-# Welcome to bquence!
-
 bquence is a powerful audio sequencing engine originally designed for professional use at [blitcrush](https://blitcrush.com). This website contains bquence's documentation, including a [quick-start tutorial](quick-start), [how-to reference/FAQ](how-to), and detailed [setup](setup) and [configuration](configuration) guides. Users new to bquence are encouraged to consult the feature summary below and then proceed to the [quick-start guide](quick-start), which walks through a basic project using bquence.
 
 bquence is open-source and [available on GitHub](https://github.com/blitcrush/bquence).
