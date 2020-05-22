@@ -1,5 +1,3 @@
-# Quick Start
-
 The purpose of this guide is to help you start using bquence as quickly as possible. As such, it does not detail setting up bquence and its dependencies for use in your project. Please refer to the [full setup tutorial](setup) if you would like setup help.
 
 If you're an experienced C++ developer who doesn't want the whole setup tutorial, go download [miniaudio](https://github.com/dr-soft/miniaudio), [QueueWorld](https://github.com/RossBencina/QueueWorld), [SoundTouch](https://surina.net/soundtouch/), and [bquence](https://github.com/blitcrush/bquence), and create a new project including all of those libraries. (miniaudio, QueueWorld, and bquence are all included in source form - SoundTouch is the only library that should be linked externally).
