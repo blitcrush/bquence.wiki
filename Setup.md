@@ -1,5 +1,3 @@
-# Setting up bquence
-
 bquence is a cross-platform library, usable with any modern C++ compiler. Please bear in mind that, for now, its maintainer is primarily developing using Visual Studio on Windows, so testing on other platforms may not occur quite as frequently. If you encounter any issues while using bquence on any platform, please report them on [the GitHub issue tracker](https://github.com/blitcrush/bquence/issues).
 
 ## Installing dependencies
