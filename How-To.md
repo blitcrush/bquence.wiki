@@ -48,7 +48,7 @@ audio_device.start();
 
 ## Change the number of tracks or playheads
 
-Please read the [configuation](https://blitcrush.com/bquence/configuration/) guide, which explains this along with several other less important compile-time options.
+Please read the [configuration](configuration) guide, which explains this along with several other less important compile-time options.
 
 ## Implement mixing and effects
 
