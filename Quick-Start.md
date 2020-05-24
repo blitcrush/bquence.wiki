@@ -35,8 +35,7 @@ struct IOUserData {
 void audio_callback(ma_device *device, void *out_frames,
   const void *in_frames, ma_uint32 num_frames)
 {
-  AudioUserData *user_data = static_cast<AudioUserData *>(
-    device->pUserData);
+  AudioUserData *user_data = static_cast<AudioUserData *>(device->pUserData);
   bq::World *world = user_data->world;
 
   if (!world) {
@@ -49,7 +48,9 @@ void audio_callback(ma_device *device, void *out_frames,
 void io_callback(IOUserData *user_data)
 {
   while (user_data->running && user_data->world) {
-    user_data->world->pump_io_thread(true);
+    user_data->world->pump_io_thread();
+    user_data->world->decode_chunks(0, 0);
+    std::this_thread::sleep_for(std::chrono::milliseconds(10));
   }
 }
 ```
@@ -58,7 +59,7 @@ In this example, the audio callback only needs access to the current ``bq::World
 
 The signature of the audio callback function is, in this case, defined by the miniaudio library. Thus, it is your responsibility to extract the user data structure from the device argument provided, and to locate the world in the user data structure. The commented section will soon be replaced by code to render a track/playhead combination's audio to the playback device.
 
-The I/O callback is fairly self-explanatory - as long as the thread should be running and the world has been initialized (i.e. is not a null pointer), it simply keeps calling bquence's message handler. Frequently calling this message handler is an essential part of bquence usage, since it maintains streaming data from the disk, and performing and pushing sequence edits to the audio thread. The ``true`` argument passed to ``pump_io_thread`` tells it to sleep the thread for an appropriate amount of time after all messages have been processed. This is for convenience only and is not required - in fact, if your I/O thread callback is not exclusively dedicated to bquence, it's probably best to pass ``false`` to ``pump_io_thread`` and handle thread sleeping yourself at an appropriate juncture.
+The I/O callback is fairly self-explanatory - as long as the thread should be running and the world has been initialized (i.e. is not a null pointer), it repeatedly calls the IO engine's message handler, decodes all chunks necessary for the current active playhead/track combination (i.e. playhead 0 and track 0), and then sleeps for a short while (to avoid wasting CPU usage). Frequently calling ``pump_io_thread`` and ``decode_chunks`` with appropriate arguments is an essential part of bquence usage, since this maintains streaming data from the disk, and performing and pushing sequence edits to the audio thread.
 
 The last step in initialization is to create a main function which initializes the world, audio device, and I/O thread.
 
@@ -71,8 +72,7 @@ int main(int argc, char *argv[])
   AudioUserData audio_user_data;
   IOUserData io_user_data;
 
-  ma_device_config device_cfg = ma_device_config_init(
-    ma_device_type_playback);
+  ma_device_config device_cfg = ma_device_config_init(ma_device_type_playback);
   device_cfg.playback.format = ma_format_f32;
   device_cfg.playback.channels = NUM_CHANNELS;
   device_cfg.sampleRate = SAMPLE_RATE;
