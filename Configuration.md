@@ -1,6 +1,6 @@
 # Configuring bquence
 
-bquence respects several compile-time settings defined in its configuration file, [bqConfig.h](https://github.com/blitcrush/bquence/blob/master/lib/include/bqConfig.h). These settings are explained below, and if you need to customize any of them, just edit your local copy of ``bqConfig.h`` that is included in your project.
+bquence respects several compile-time settings defined in its configuration file, [bqConfig.h](https://github.com/blitcrush/bquence/blob/master/lib/include/bqConfig.h). If you need to customize any of them, just edit your local copy of ``bqConfig.h`` that is included in your project. There are several comments in that file explaining what those settings do, but this page presents alternate (and perhaps more comprehensive) explanations.
 
 ## Tracks and playheads
 
@@ -40,12 +40,8 @@ All of these numbers here will be affected by the sample rates of output devices
 ## Threads and signaling
 
 ``` cpp
-constexpr unsigned int IO_THREAD_SLEEP_INTERVAL_MILLIS = 10;
-
 constexpr unsigned int ENGINE_MAX_NUM_POOL_MSGS = 1024;
 ```
-
-``IO_THREAD_SLEEP_INTERVAL_MILLIS`` specifies the number of milliseconds that for which the I/O thread should sleep after each iteration of its busy-wait message handling loop. Increasing this value decreases power consumption and CPU load, but it also increases latency of operations such as arrangement editing or streaming decodes. Decreases this value increases power consumption and CPU load, but decreases latency of aforementioned operations. (Note: This value only takes effect if the ``should_sleep`` argument of ``pump_io_thread`` is set to ``true``).
 
 ``ENGINE_MAX_NUM_POOL_MSGS`` specifies the maximum number of messages that are pre-allocated for each thread to pass to each other. ``1024`` is a safe value unless you're planning to perform thousands of arrangement editing operations in an extremely short time-span, in which case the I/O thread might run out of messages to queue these edits for processing.
 
