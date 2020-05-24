@@ -61,6 +61,8 @@ The signature of the audio callback function is, in this case, defined by the mi
 
 The I/O callback is fairly self-explanatory - as long as the thread should be running and the world has been initialized (i.e. is not a null pointer), it repeatedly calls the IO engine's message handler, decodes all chunks necessary for the current active playhead/track combination (i.e. playhead 0 and track 0), and then sleeps for a short while (to avoid wasting CPU usage). Frequently calling ``pump_io_thread`` and ``decode_chunks`` with appropriate arguments is an essential part of bquence usage, since this maintains streaming data from the disk, and performing and pushing sequence edits to the audio thread.
 
+**A good (and crucial) rule of thumb: Whatever playhead/track pairs are passed to ``pull_audio`` calls in the audio thread, should also be passed to ``decode_chunks`` calls in the IO thread. The inverse also applies: whatever playhead/track pairs are not pulled in the audio thread, should not be decoded in the IO thread.**
+
 The last step in initialization is to create a main function which initializes the world, audio device, and I/O thread.
 
 ``` cpp
