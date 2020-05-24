@@ -1,6 +1,6 @@
 # Configuring bquence
 
-bquence respects several compile-time settings defined in its configuration file, [bqConfig.h](https://github.com/blitcrush/bquence/blob/master/lib/include/bqConfig.h). If you need to customize any of them, just edit your local copy of ``bqConfig.h`` that is included in your project. There are several comments in that file explaining what those settings do, but this page presents alternate (and perhaps more comprehensive) explanations.
+bquence respects several compile-time settings defined in its configuration file, [bqConfig.h](https://github.com/blitcrush/bquence/blob/master/lib/include/bqConfig.h). Please read the comments in that file in addition to this document for further clarification. If you need to customize any of these settings, just edit your local copy of ``bqConfig.h`` that is included in your project.
 
 ## Tracks and playheads
 
