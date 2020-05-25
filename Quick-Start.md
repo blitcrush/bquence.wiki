@@ -131,10 +131,8 @@ It is also critical to note the destruction process that takes place once the pr
 Once the world has been initialized, you can start editing each track's sequence. Replace the ``// Edit sequence`` comment in the example main function with the following code:
 
 ``` cpp
-unsigned int song_1_id = world->add_song("fastsong.mp3", 44100.0,
-  130.0);
-unsigned int song_2_id = world->add_song("slowsong.mp3", 44100.0,
-  100.0);
+unsigned int song_1_id = world->add_song("fastsong.mp3", 44100.0, 130.0);
+unsigned int song_2_id = world->add_song("slowsong.mp3", 44100.0, 100.0);
 
 world->insert_clip(0, 0.0, 8.0, 0.125, 0.125, 1, 0, song_1_id);
 world->insert_clip(0, 8.0, 16.0, 0.125, 0.125, -1, 0, song_2_id);
