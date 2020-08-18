@@ -43,7 +43,7 @@ All of these numbers here will be affected by the sample rates of output devices
 constexpr unsigned int ENGINE_MAX_NUM_POOL_MSGS = 1024;
 ```
 
-``ENGINE_MAX_NUM_POOL_MSGS`` specifies the maximum number of messages that are pre-allocated for each thread to pass to each other. ``1024`` is a safe value unless you're planning to perform thousands of arrangement editing operations in an extremely short time-span, in which case the I/O thread might run out of messages to queue these edits for processing.
+``ENGINE_MAX_NUM_POOL_MSGS`` specifies the maximum number of messages that are pre-allocated for each thread to pass to each other. ``1024`` is a safe value unless you're planning to perform thousands of arrangement editing operations in an extremely short time-span, or you've set ``STREAMER_NEXT_CHUNK_WINDOW_NUM_FRAMES`` to a much greater value than ``STREAMER_CHUNK_NUM_FRAMES``, in which case the I/O thread might run out of messages to queue these edits or decoded chunks for processing.
 
 ## Timestretching
 
